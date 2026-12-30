@@ -1,0 +1,274 @@
+<mujoco model="go2w warehouse">
+  <include file="go2w.xml"/>
+
+  <statistic center="0 0 0.3" extent="2"/>
+
+  <visual>
+    <headlight diffuse="0.5 0.5 0.5" ambient="0.35 0.35 0.35" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-160" elevation="-20"/>
+    <map znear="0.01" zfar="100"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="concreto" builtin="checker" mark="edge" rgb1="0.45 0.45 0.45" rgb2="0.42 0.42 0.42"
+      markrgb="0.3 0.3 0.3" width="300" height="300"/>
+    <material name="concreto" texture="concreto" texuniform="true" texrepeat="0.5 0.5"/>
+    <material name="parede" rgba="0.75 0.77 0.8 1"/>
+    <material name="estrutura" rgba="0.1 0.25 0.6 1"/>
+    <material name="prateleira" rgba="0.9 0.45 0.1 1"/>
+    <material name="papelao" rgba="0.65 0.48 0.3 1"/>
+    <material name="madeira" rgba="0.5 0.35 0.18 1"/>
+    <material name="faixa" rgba="0.95 0.8 0.1 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="5 0 10" dir="0.2 0.2 -1" directional="true" castshadow="false"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="concreto"/>
+
+    <geom name="parede_norte" type="box" pos="10.000 10.000 1.500" size="15.000 0.100 1.500" material="parede"/>
+    <geom name="parede_sul" type="box" pos="10.000 -10.000 1.500" size="15.000 0.100 1.500" material="parede"/>
+    <geom name="parede_fundo" type="box" pos="25.000 0.000 1.500" size="0.100 10.000 1.500" material="parede"/>
+    <geom name="parede_entrada" type="box" pos="-5.000 0.000 1.500" size="0.100 10.000 1.500" material="parede"/>
+    <geom name="estante_0_0_coluna_0" type="box" pos="3.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_0_coluna_1" type="box" pos="3.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_0_coluna_2" type="box" pos="5.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_0_coluna_3" type="box" pos="5.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_0_coluna_4" type="box" pos="7.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_0_coluna_5" type="box" pos="7.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_0_prateleira_0" type="box" pos="5.000 -7.500 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_0_prateleira_1" type="box" pos="5.000 -7.500 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_0_prateleira_2" type="box" pos="5.000 -7.500 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_0_caixa_0_0" type="box" pos="3.500 -7.500 0.186" size="0.273 0.378 0.186" material="papelao"/>
+    <geom name="estante_0_0_caixa_0_1" type="box" pos="4.500 -7.500 0.221" size="0.305 0.307 0.221" material="papelao"/>
+    <geom name="estante_0_0_caixa_0_2" type="box" pos="5.500 -7.500 0.187" size="0.315 0.308 0.187" material="papelao"/>
+    <geom name="estante_0_0_caixa_0_3" type="box" pos="6.500 -7.500 0.198" size="0.374 0.315 0.198" material="papelao"/>
+    <geom name="estante_0_0_caixa_1_0" type="box" pos="3.500 -7.500 0.837" size="0.392 0.369 0.212" material="papelao"/>
+    <geom name="estante_0_0_caixa_1_2" type="box" pos="5.500 -7.500 0.817" size="0.379 0.335 0.192" material="papelao"/>
+    <geom name="estante_0_0_caixa_1_3" type="box" pos="6.500 -7.500 0.819" size="0.296 0.398 0.194" material="papelao"/>
+    <geom name="estante_0_0_caixa_2_0" type="box" pos="3.500 -7.500 1.749" size="0.346 0.345 0.224" material="papelao"/>
+    <geom name="estante_0_0_caixa_2_1" type="box" pos="4.500 -7.500 1.759" size="0.259 0.325 0.234" material="papelao"/>
+    <geom name="estante_0_0_caixa_2_2" type="box" pos="5.500 -7.500 1.741" size="0.297 0.370 0.216" material="papelao"/>
+    <geom name="estante_0_0_caixa_2_3" type="box" pos="6.500 -7.500 1.725" size="0.369 0.384 0.200" material="papelao"/>
+    <geom name="estante_0_1_coluna_0" type="box" pos="9.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_1_coluna_1" type="box" pos="9.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_1_coluna_2" type="box" pos="11.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_1_coluna_3" type="box" pos="11.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_1_coluna_4" type="box" pos="13.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_1_coluna_5" type="box" pos="13.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_1_prateleira_0" type="box" pos="11.000 -7.500 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_1_prateleira_1" type="box" pos="11.000 -7.500 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_1_prateleira_2" type="box" pos="11.000 -7.500 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_1_caixa_0_0" type="box" pos="9.500 -7.500 0.238" size="0.329 0.405 0.238" material="papelao"/>
+    <geom name="estante_0_1_caixa_0_1" type="box" pos="10.500 -7.500 0.213" size="0.397 0.314 0.213" material="papelao"/>
+    <geom name="estante_0_1_caixa_0_3" type="box" pos="12.500 -7.500 0.233" size="0.323 0.305 0.233" material="papelao"/>
+    <geom name="estante_0_1_caixa_1_1" type="box" pos="10.500 -7.500 0.861" size="0.381 0.338 0.236" material="papelao"/>
+    <geom name="estante_0_1_caixa_1_2" type="box" pos="11.500 -7.500 0.872" size="0.337 0.355 0.247" material="papelao"/>
+    <geom name="estante_0_1_caixa_2_0" type="box" pos="9.500 -7.500 1.761" size="0.350 0.307 0.236" material="papelao"/>
+    <geom name="estante_0_1_caixa_2_1" type="box" pos="10.500 -7.500 1.728" size="0.399 0.399 0.203" material="papelao"/>
+    <geom name="estante_0_1_caixa_2_2" type="box" pos="11.500 -7.500 1.742" size="0.350 0.303 0.217" material="papelao"/>
+    <geom name="estante_0_1_caixa_2_3" type="box" pos="12.500 -7.500 1.766" size="0.268 0.307 0.241" material="papelao"/>
+    <geom name="estante_0_2_coluna_0" type="box" pos="15.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_2_coluna_1" type="box" pos="15.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_2_coluna_2" type="box" pos="17.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_2_coluna_3" type="box" pos="17.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_2_coluna_4" type="box" pos="19.000 -8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_2_coluna_5" type="box" pos="19.000 -7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_0_2_prateleira_0" type="box" pos="17.000 -7.500 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_2_prateleira_1" type="box" pos="17.000 -7.500 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_2_prateleira_2" type="box" pos="17.000 -7.500 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_0_2_caixa_0_0" type="box" pos="15.500 -7.500 0.250" size="0.287 0.347 0.250" material="papelao"/>
+    <geom name="estante_0_2_caixa_0_1" type="box" pos="16.500 -7.500 0.251" size="0.317 0.366 0.251" material="papelao"/>
+    <geom name="estante_0_2_caixa_1_0" type="box" pos="15.500 -7.500 0.876" size="0.312 0.343 0.251" material="papelao"/>
+    <geom name="estante_0_2_caixa_1_2" type="box" pos="17.500 -7.500 0.824" size="0.276 0.328 0.199" material="papelao"/>
+    <geom name="estante_0_2_caixa_1_3" type="box" pos="18.500 -7.500 0.805" size="0.338 0.332 0.180" material="papelao"/>
+    <geom name="estante_0_2_caixa_2_0" type="box" pos="15.500 -7.500 1.781" size="0.305 0.368 0.256" material="papelao"/>
+    <geom name="estante_0_2_caixa_2_1" type="box" pos="16.500 -7.500 1.759" size="0.327 0.374 0.234" material="papelao"/>
+    <geom name="estante_0_2_caixa_2_2" type="box" pos="17.500 -7.500 1.775" size="0.385 0.394 0.250" material="papelao"/>
+    <geom name="estante_1_0_coluna_0" type="box" pos="3.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_0_coluna_1" type="box" pos="3.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_0_coluna_2" type="box" pos="5.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_0_coluna_3" type="box" pos="5.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_0_coluna_4" type="box" pos="7.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_0_coluna_5" type="box" pos="7.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_0_prateleira_0" type="box" pos="5.000 -3.000 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_0_prateleira_1" type="box" pos="5.000 -3.000 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_0_prateleira_2" type="box" pos="5.000 -3.000 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_0_caixa_0_0" type="box" pos="3.500 -3.000 0.231" size="0.310 0.312 0.231" material="papelao"/>
+    <geom name="estante_1_0_caixa_0_1" type="box" pos="4.500 -3.000 0.193" size="0.260 0.325 0.193" material="papelao"/>
+    <geom name="estante_1_0_caixa_0_2" type="box" pos="5.500 -3.000 0.192" size="0.258 0.300 0.192" material="papelao"/>
+    <geom name="estante_1_0_caixa_0_3" type="box" pos="6.500 -3.000 0.250" size="0.305 0.303 0.250" material="papelao"/>
+    <geom name="estante_1_0_caixa_1_0" type="box" pos="3.500 -3.000 0.833" size="0.272 0.330 0.208" material="papelao"/>
+    <geom name="estante_1_0_caixa_1_1" type="box" pos="4.500 -3.000 0.884" size="0.268 0.402 0.259" material="papelao"/>
+    <geom name="estante_1_0_caixa_1_2" type="box" pos="5.500 -3.000 0.813" size="0.323 0.310 0.188" material="papelao"/>
+    <geom name="estante_1_0_caixa_1_3" type="box" pos="6.500 -3.000 0.818" size="0.290 0.399 0.193" material="papelao"/>
+    <geom name="estante_1_0_caixa_2_0" type="box" pos="3.500 -3.000 1.717" size="0.393 0.363 0.192" material="papelao"/>
+    <geom name="estante_1_0_caixa_2_1" type="box" pos="4.500 -3.000 1.783" size="0.254 0.363 0.258" material="papelao"/>
+    <geom name="estante_1_0_caixa_2_3" type="box" pos="6.500 -3.000 1.718" size="0.289 0.344 0.193" material="papelao"/>
+    <geom name="estante_1_1_coluna_0" type="box" pos="9.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_1_coluna_1" type="box" pos="9.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_1_coluna_2" type="box" pos="11.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_1_coluna_3" type="box" pos="11.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_1_coluna_4" type="box" pos="13.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_1_coluna_5" type="box" pos="13.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_1_prateleira_0" type="box" pos="11.000 -3.000 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_1_prateleira_1" type="box" pos="11.000 -3.000 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_1_prateleira_2" type="box" pos="11.000 -3.000 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_1_caixa_0_1" type="box" pos="10.500 -3.000 0.198" size="0.367 0.340 0.198" material="papelao"/>
+    <geom name="estante_1_1_caixa_1_3" type="box" pos="12.500 -3.000 0.833" size="0.284 0.362 0.208" material="papelao"/>
+    <geom name="estante_1_1_caixa_2_0" type="box" pos="9.500 -3.000 1.726" size="0.254 0.334 0.201" material="papelao"/>
+    <geom name="estante_1_1_caixa_2_1" type="box" pos="10.500 -3.000 1.780" size="0.393 0.354 0.255" material="papelao"/>
+    <geom name="estante_1_2_coluna_0" type="box" pos="15.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_2_coluna_1" type="box" pos="15.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_2_coluna_2" type="box" pos="17.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_2_coluna_3" type="box" pos="17.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_2_coluna_4" type="box" pos="19.000 -3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_2_coluna_5" type="box" pos="19.000 -2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_1_2_prateleira_0" type="box" pos="17.000 -3.000 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_2_prateleira_1" type="box" pos="17.000 -3.000 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_2_prateleira_2" type="box" pos="17.000 -3.000 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_1_2_caixa_0_0" type="box" pos="15.500 -3.000 0.196" size="0.283 0.327 0.196" material="papelao"/>
+    <geom name="estante_1_2_caixa_0_1" type="box" pos="16.500 -3.000 0.247" size="0.344 0.408 0.247" material="papelao"/>
+    <geom name="estante_1_2_caixa_0_2" type="box" pos="17.500 -3.000 0.187" size="0.348 0.396 0.187" material="papelao"/>
+    <geom name="estante_1_2_caixa_0_3" type="box" pos="18.500 -3.000 0.240" size="0.386 0.394 0.240" material="papelao"/>
+    <geom name="estante_1_2_caixa_1_0" type="box" pos="15.500 -3.000 0.832" size="0.277 0.395 0.207" material="papelao"/>
+    <geom name="estante_1_2_caixa_1_3" type="box" pos="18.500 -3.000 0.863" size="0.310 0.414 0.238" material="papelao"/>
+    <geom name="estante_1_2_caixa_2_0" type="box" pos="15.500 -3.000 1.777" size="0.269 0.318 0.252" material="papelao"/>
+    <geom name="estante_1_2_caixa_2_2" type="box" pos="17.500 -3.000 1.758" size="0.374 0.418 0.233" material="papelao"/>
+    <geom name="estante_1_2_caixa_2_3" type="box" pos="18.500 -3.000 1.706" size="0.332 0.316 0.181" material="papelao"/>
+    <geom name="estante_2_0_coluna_0" type="box" pos="3.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_0_coluna_1" type="box" pos="3.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_0_coluna_2" type="box" pos="5.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_0_coluna_3" type="box" pos="5.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_0_coluna_4" type="box" pos="7.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_0_coluna_5" type="box" pos="7.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_0_prateleira_0" type="box" pos="5.000 3.000 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_0_prateleira_1" type="box" pos="5.000 3.000 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_0_prateleira_2" type="box" pos="5.000 3.000 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_0_caixa_0_1" type="box" pos="4.500 3.000 0.215" size="0.329 0.412 0.215" material="papelao"/>
+    <geom name="estante_2_0_caixa_1_0" type="box" pos="3.500 3.000 0.824" size="0.288 0.335 0.199" material="papelao"/>
+    <geom name="estante_2_0_caixa_1_1" type="box" pos="4.500 3.000 0.815" size="0.289 0.350 0.190" material="papelao"/>
+    <geom name="estante_2_0_caixa_1_3" type="box" pos="6.500 3.000 0.877" size="0.319 0.370 0.252" material="papelao"/>
+    <geom name="estante_2_0_caixa_2_0" type="box" pos="3.500 3.000 1.748" size="0.388 0.360 0.223" material="papelao"/>
+    <geom name="estante_2_0_caixa_2_1" type="box" pos="4.500 3.000 1.720" size="0.253 0.353 0.195" material="papelao"/>
+    <geom name="estante_2_0_caixa_2_2" type="box" pos="5.500 3.000 1.743" size="0.370 0.321 0.218" material="papelao"/>
+    <geom name="estante_2_0_caixa_2_3" type="box" pos="6.500 3.000 1.746" size="0.333 0.339 0.221" material="papelao"/>
+    <geom name="estante_2_1_coluna_0" type="box" pos="9.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_1_coluna_1" type="box" pos="9.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_1_coluna_2" type="box" pos="11.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_1_coluna_3" type="box" pos="11.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_1_coluna_4" type="box" pos="13.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_1_coluna_5" type="box" pos="13.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_1_prateleira_0" type="box" pos="11.000 3.000 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_1_prateleira_1" type="box" pos="11.000 3.000 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_1_prateleira_2" type="box" pos="11.000 3.000 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_1_caixa_0_0" type="box" pos="9.500 3.000 0.225" size="0.368 0.313 0.225" material="papelao"/>
+    <geom name="estante_2_1_caixa_0_1" type="box" pos="10.500 3.000 0.221" size="0.292 0.393 0.221" material="papelao"/>
+    <geom name="estante_2_1_caixa_0_2" type="box" pos="11.500 3.000 0.215" size="0.364 0.409 0.215" material="papelao"/>
+    <geom name="estante_2_1_caixa_0_3" type="box" pos="12.500 3.000 0.235" size="0.326 0.361 0.235" material="papelao"/>
+    <geom name="estante_2_1_caixa_1_0" type="box" pos="9.500 3.000 0.880" size="0.330 0.357 0.255" material="papelao"/>
+    <geom name="estante_2_1_caixa_1_1" type="box" pos="10.500 3.000 0.826" size="0.381 0.413 0.201" material="papelao"/>
+    <geom name="estante_2_1_caixa_1_2" type="box" pos="11.500 3.000 0.816" size="0.391 0.401 0.191" material="papelao"/>
+    <geom name="estante_2_1_caixa_1_3" type="box" pos="12.500 3.000 0.824" size="0.316 0.309 0.199" material="papelao"/>
+    <geom name="estante_2_1_caixa_2_0" type="box" pos="9.500 3.000 1.777" size="0.350 0.394 0.252" material="papelao"/>
+    <geom name="estante_2_1_caixa_2_1" type="box" pos="10.500 3.000 1.716" size="0.357 0.379 0.191" material="papelao"/>
+    <geom name="estante_2_2_coluna_0" type="box" pos="15.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_2_coluna_1" type="box" pos="15.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_2_coluna_2" type="box" pos="17.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_2_coluna_3" type="box" pos="17.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_2_coluna_4" type="box" pos="19.000 2.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_2_coluna_5" type="box" pos="19.000 3.500 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_2_2_prateleira_0" type="box" pos="17.000 3.000 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_2_prateleira_1" type="box" pos="17.000 3.000 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_2_prateleira_2" type="box" pos="17.000 3.000 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_2_2_caixa_0_0" type="box" pos="15.500 3.000 0.219" size="0.393 0.348 0.219" material="papelao"/>
+    <geom name="estante_2_2_caixa_0_3" type="box" pos="18.500 3.000 0.207" size="0.315 0.362 0.207" material="papelao"/>
+    <geom name="estante_2_2_caixa_1_0" type="box" pos="15.500 3.000 0.807" size="0.298 0.387 0.182" material="papelao"/>
+    <geom name="estante_2_2_caixa_1_1" type="box" pos="16.500 3.000 0.832" size="0.316 0.302 0.207" material="papelao"/>
+    <geom name="estante_2_2_caixa_1_2" type="box" pos="17.500 3.000 0.884" size="0.327 0.308 0.259" material="papelao"/>
+    <geom name="estante_2_2_caixa_2_1" type="box" pos="16.500 3.000 1.767" size="0.290 0.305 0.242" material="papelao"/>
+    <geom name="estante_2_2_caixa_2_2" type="box" pos="17.500 3.000 1.778" size="0.269 0.351 0.253" material="papelao"/>
+    <geom name="estante_3_0_coluna_0" type="box" pos="3.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_0_coluna_1" type="box" pos="3.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_0_coluna_2" type="box" pos="5.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_0_coluna_3" type="box" pos="5.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_0_coluna_4" type="box" pos="7.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_0_coluna_5" type="box" pos="7.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_0_prateleira_0" type="box" pos="5.000 7.500 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_0_prateleira_1" type="box" pos="5.000 7.500 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_0_prateleira_2" type="box" pos="5.000 7.500 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_0_caixa_0_0" type="box" pos="3.500 7.500 0.226" size="0.272 0.410 0.226" material="papelao"/>
+    <geom name="estante_3_0_caixa_0_1" type="box" pos="4.500 7.500 0.235" size="0.263 0.307 0.235" material="papelao"/>
+    <geom name="estante_3_0_caixa_0_2" type="box" pos="5.500 7.500 0.231" size="0.261 0.413 0.231" material="papelao"/>
+    <geom name="estante_3_0_caixa_1_0" type="box" pos="3.500 7.500 0.874" size="0.378 0.308 0.249" material="papelao"/>
+    <geom name="estante_3_0_caixa_1_1" type="box" pos="4.500 7.500 0.879" size="0.301 0.366 0.254" material="papelao"/>
+    <geom name="estante_3_0_caixa_1_2" type="box" pos="5.500 7.500 0.824" size="0.269 0.363 0.199" material="papelao"/>
+    <geom name="estante_3_0_caixa_1_3" type="box" pos="6.500 7.500 0.821" size="0.274 0.306 0.196" material="papelao"/>
+    <geom name="estante_3_0_caixa_2_0" type="box" pos="3.500 7.500 1.728" size="0.296 0.391 0.203" material="papelao"/>
+    <geom name="estante_3_0_caixa_2_1" type="box" pos="4.500 7.500 1.706" size="0.277 0.342 0.181" material="papelao"/>
+    <geom name="estante_3_0_caixa_2_2" type="box" pos="5.500 7.500 1.749" size="0.252 0.388 0.224" material="papelao"/>
+    <geom name="estante_3_0_caixa_2_3" type="box" pos="6.500 7.500 1.714" size="0.321 0.412 0.189" material="papelao"/>
+    <geom name="estante_3_1_coluna_0" type="box" pos="9.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_1_coluna_1" type="box" pos="9.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_1_coluna_2" type="box" pos="11.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_1_coluna_3" type="box" pos="11.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_1_coluna_4" type="box" pos="13.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_1_coluna_5" type="box" pos="13.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_1_prateleira_0" type="box" pos="11.000 7.500 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_1_prateleira_1" type="box" pos="11.000 7.500 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_1_prateleira_2" type="box" pos="11.000 7.500 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_1_caixa_0_1" type="box" pos="10.500 7.500 0.211" size="0.324 0.400 0.211" material="papelao"/>
+    <geom name="estante_3_1_caixa_0_2" type="box" pos="11.500 7.500 0.207" size="0.353 0.418 0.207" material="papelao"/>
+    <geom name="estante_3_1_caixa_1_0" type="box" pos="9.500 7.500 0.833" size="0.345 0.349 0.208" material="papelao"/>
+    <geom name="estante_3_1_caixa_1_1" type="box" pos="10.500 7.500 0.864" size="0.269 0.308 0.239" material="papelao"/>
+    <geom name="estante_3_1_caixa_1_2" type="box" pos="11.500 7.500 0.872" size="0.274 0.310 0.247" material="papelao"/>
+    <geom name="estante_3_1_caixa_2_0" type="box" pos="9.500 7.500 1.728" size="0.292 0.329 0.203" material="papelao"/>
+    <geom name="estante_3_1_caixa_2_1" type="box" pos="10.500 7.500 1.726" size="0.274 0.353 0.201" material="papelao"/>
+    <geom name="estante_3_2_coluna_0" type="box" pos="15.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_2_coluna_1" type="box" pos="15.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_2_coluna_2" type="box" pos="17.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_2_coluna_3" type="box" pos="17.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_2_coluna_4" type="box" pos="19.000 7.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_2_coluna_5" type="box" pos="19.000 8.000 1.250" size="0.040 0.040 1.250" material="estrutura"/>
+    <geom name="estante_3_2_prateleira_0" type="box" pos="17.000 7.500 0.600" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_2_prateleira_1" type="box" pos="17.000 7.500 1.500" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_2_prateleira_2" type="box" pos="17.000 7.500 2.400" size="2.040 0.540 0.025" material="prateleira"/>
+    <geom name="estante_3_2_caixa_0_0" type="box" pos="15.500 7.500 0.205" size="0.287 0.416 0.205" material="papelao"/>
+    <geom name="estante_3_2_caixa_0_1" type="box" pos="16.500 7.500 0.218" size="0.250 0.346 0.218" material="papelao"/>
+    <geom name="estante_3_2_caixa_0_2" type="box" pos="17.500 7.500 0.180" size="0.280 0.361 0.180" material="papelao"/>
+    <geom name="estante_3_2_caixa_0_3" type="box" pos="18.500 7.500 0.183" size="0.263 0.348 0.183" material="papelao"/>
+    <geom name="estante_3_2_caixa_1_0" type="box" pos="15.500 7.500 0.852" size="0.296 0.328 0.227" material="papelao"/>
+    <geom name="estante_3_2_caixa_1_1" type="box" pos="16.500 7.500 0.862" size="0.363 0.379 0.237" material="papelao"/>
+    <geom name="estante_3_2_caixa_1_3" type="box" pos="18.500 7.500 0.817" size="0.299 0.418 0.192" material="papelao"/>
+    <geom name="estante_3_2_caixa_2_0" type="box" pos="15.500 7.500 1.772" size="0.346 0.305 0.247" material="papelao"/>
+    <geom name="estante_3_2_caixa_2_2" type="box" pos="17.500 7.500 1.716" size="0.360 0.397 0.191" material="papelao"/>
+    <geom name="estante_3_2_caixa_2_3" type="box" pos="18.500 7.500 1.769" size="0.326 0.400 0.244" material="papelao"/>
+    <geom name="palete_0" type="box" pos="22.000 -6.000 0.072" size="0.600 0.500 0.072" material="madeira"/>
+    <geom name="palete_0_caixa_0" type="box" pos="22.000 -6.000 0.344" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_0_caixa_1" type="box" pos="22.000 -6.000 0.744" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_0_caixa_2" type="box" pos="22.000 -6.000 1.144" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_1" type="box" pos="22.000 -3.500 0.072" size="0.600 0.500 0.072" material="madeira"/>
+    <geom name="palete_1_caixa_0" type="box" pos="22.000 -3.500 0.344" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_1_caixa_1" type="box" pos="22.000 -3.500 0.744" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_1_caixa_2" type="box" pos="22.000 -3.500 1.144" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_2" type="box" pos="22.000 4.000 0.072" size="0.600 0.500 0.072" material="madeira"/>
+    <geom name="palete_2_caixa_0" type="box" pos="22.000 4.000 0.344" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_2_caixa_1" type="box" pos="22.000 4.000 0.744" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_2_caixa_2" type="box" pos="22.000 4.000 1.144" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_3" type="box" pos="22.500 7.000 0.072" size="0.600 0.500 0.072" material="madeira"/>
+    <geom name="palete_3_caixa_0" type="box" pos="22.500 7.000 0.344" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_3_caixa_1" type="box" pos="22.500 7.000 0.744" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_3_caixa_2" type="box" pos="22.500 7.000 1.144" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_4" type="box" pos="-3.000 7.000 0.072" size="0.600 0.500 0.072" material="madeira"/>
+    <geom name="palete_4_caixa_0" type="box" pos="-3.000 7.000 0.344" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_4_caixa_1" type="box" pos="-3.000 7.000 0.744" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_4_caixa_2" type="box" pos="-3.000 7.000 1.144" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_5" type="box" pos="-3.000 -7.000 0.072" size="0.600 0.500 0.072" material="madeira"/>
+    <geom name="palete_5_caixa_0" type="box" pos="-3.000 -7.000 0.344" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_5_caixa_1" type="box" pos="-3.000 -7.000 0.744" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="palete_5_caixa_2" type="box" pos="-3.000 -7.000 1.144" size="0.450 0.400 0.200" material="papelao"/>
+    <geom name="faixa_0" type="box" pos="11 -1.60 0.001" size="9 0.06 0.001" material="faixa" contype="0" conaffinity="0"/>
+    <geom name="faixa_1" type="box" pos="11 1.60 0.001" size="9 0.06 0.001" material="faixa" contype="0" conaffinity="0"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,11 @@
+# Ambientes virtuais
+.venv/
+venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Mapa e arquivos do Ágora
+models/places/
+models/robots/go2w/agora*.xml
